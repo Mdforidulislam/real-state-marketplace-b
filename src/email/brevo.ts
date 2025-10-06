@@ -13,8 +13,7 @@ export class BrevoService {
     private readonly httpService: HttpService,
   ) {
     this.brevoApiKey =
-      this.configService.get('BREVO_API_KEY') ||
-      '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';
+      this.configService.get('BREVO_API_KEY')
   }
 
   async sendEmail(params: BrevoEmailParams): Promise<any> {
