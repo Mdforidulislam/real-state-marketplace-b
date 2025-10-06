@@ -1,0 +1,400 @@
+[
+  {
+    "id": "01",
+    "name": "Stockholms län",
+    "municipalities": [
+      "Botkyrka kommun",
+      "Danderyd kommun",
+      "Ekerö kommun",
+      "Haninge kommun",
+      "Huddinge kommun",
+      "Järfälla kommun",
+      "Lidingö kommun",
+      "Nacka kommun",
+      "Norrtälje kommun",
+      "Nykvarn kommun",
+      "Nynäshamn kommun",
+      "Salem kommun",
+      "Sigtuna kommun",
+      "Sollentuna kommun",
+      "Solna kommun",
+      "Stockholms kommun",
+      "Sundbybergs kommun",
+      "Södertälje kommun",
+      "Tyresö kommun",
+      "Täby kommun",
+      "Upplands-Bro kommun",
+      "Upplands Väsby kommun",
+      "Vallentuna kommun",
+      "Vaxholms kommun",
+      "Värmdö kommun",
+      "Österåkers kommun"
+    ]
+  },
+  {
+    "id": "03",
+    "name": "Uppsala län",
+    "municipalities": [
+      "Älvkarleby kommun",
+      "Enköpings kommun",
+      "Håbo kommun",
+      "Heby kommun",
+      "Knivsta kommun",
+      "Östhammars kommun",
+      "Tierps kommun",
+      "Uppsala kommun"
+    ]
+  },
+  {
+    "id": "04",
+    "name": "Södermanlands län",
+    "municipalities": [
+      "Eskilstuna kommun",
+      "Flen kommun",
+      "Gnesta kommun",
+      "Katrineholms kommun",
+      "Nyköpings kommun",
+      "Oxelösunds kommun",
+      "Strängnäs kommun",
+      "Trosa kommun",
+      "Vingåkers kommun"
+    ]
+  },
+  {
+    "id": "05",
+    "name": "Östergötlands län",
+    "municipalities": [
+      "Boxholm kommun",
+      "Finspångs kommun",
+      "Kinda kommun",
+      "Linköpings kommun",
+      "Mjölby kommun",
+      "Motala kommun",
+      "Norrköpings kommun",
+      "Söderköpings kommun",
+      "Vadstena kommun",
+      "Valdemarsviks kommun",
+      "Ydre kommun",
+      "Åtvidabergs kommun",
+      "Ödeshögs kommun"
+    ]
+  },
+  {
+    "id": "06",
+    "name": "Jönköpings län",
+    "municipalities": [
+      "Aneby kommun",
+      "Eksjö kommun",
+      "Gislaveds kommun",
+      "Gnosjö kommun",
+      "Habo kommun",
+      "Jönköpings kommun",
+      "Mullsjö kommun",
+      "Nässjö kommun",
+      "Sävsjö kommun",
+      "Tranås kommun",
+      "Vaggeryds kommun",
+      "Vetlanda kommun",
+      "Värnamo kommun"
+    ]
+  },
+  {
+    "id": "07",
+    "name": "Kronobergs län",
+    "municipalities": [
+      "Alvesta kommun",
+      "Lessebo kommun",
+      "Ljungby kommun",
+      "Markaryds kommun",
+      "Tingsryds kommun",
+      "Uppvidinge kommun",
+      "Växjö kommun",
+      "Älmhults kommun"
+    ]
+  },
+  {
+    "id": "08",
+    "name": "Kalmar län",
+    "municipalities": [
+      "Borgholms kommun",
+      "Emmaboda kommun",
+      "Kalmar kommun",
+      "Högsby kommun",
+      "Hultsfreds kommun",
+      "Mönsterås kommun",
+      "Mörbylånga kommun",
+      "Nybro kommun",
+      "Oskarshamns kommun",
+      "Torsås kommun",
+      "Vimmerby kommun",
+      "Västerviks kommun"
+    ]
+  },
+  {
+    "id": "09",
+    "name": "Gotlands län",
+    "municipalities": [
+      "Gotlands kommun"
+    ]
+  },
+  {
+    "id": "10",
+    "name": "Blekinge län",
+    "municipalities": [
+      "Karlshamns kommun",
+      "Karlskrona kommun",
+      "Olofströms kommun",
+      "Ronneby kommun",
+      "Sölvesborgs kommun"
+    ]
+  },
+  {
+    "id": "12",
+    "name": "Skåne län",
+    "municipalities": [
+      "Bjuvs kommun",
+      "Bromölla kommun",
+      "Burlövs kommun",
+      "Båstads kommun",
+      "Eslövs kommun",
+      "Helsingborgs kommun",
+      "Hässleholms kommun",
+      "Höganäs kommun",
+      "Hörby kommun",
+      "Höörs kommun",
+      "Klippans kommun",
+      "Kristianstads kommun",
+      "Kävlinge kommun",
+      "Landskrona kommun",
+      "Lomma kommun",
+      "Lunds kommun",
+      "Malmö kommun",
+      "Osby kommun",
+      "Perstorps kommun",
+      "Simrishamns kommun",
+      "Sjöbo kommun",
+      "Skurups kommun",
+      "Staffanstorps kommun",
+      "Svalövs kommun",
+      "Svedala kommun",
+      "Tomelilla kommun",
+      "Trelleborgs kommun",
+      "Vellinge kommun",
+      "Ystads kommun",
+      "Åstorps kommun",
+      "Ängelholms kommun",
+      "Örkelljunga kommun",
+      "Östra Göinge kommun"
+    ]
+  },
+  {
+    "id": "13",
+    "name": "Hallands län",
+    "municipalities": [
+      "Halmstads kommun",
+      "Hylte kommun",
+      "Kungsbacka kommun",
+      "Laholms kommun",
+      "Varbergs kommun"
+    ]
+  },
+  {
+    "id": "14",
+    "name": "Västra Götalands län",
+    "municipalities": [
+      "Ale kommun",
+      "Alingsås kommun",
+      "Bengtsfors kommun",
+      "Bollebygds kommun",
+      "Dals-Eds kommun",
+      "Essunga kommun",
+      "Färgelanda kommun",
+      "Göteborgs kommun",
+      "Götene kommun",
+      "Grästorps kommun",
+      "Gullspångs kommun",
+      "Herrljunga kommun",
+      "Härryda kommun",
+      "Karlsborgs kommun",
+      "Kungälvs kommun",
+      "Lerums kommun",
+      "Lidköpings kommun",
+      "Lilla Edets kommun",
+      "Lysekils kommun",
+      "Mariestads kommun",
+      "Melleruds kommun",
+      "Munkedals kommun",
+      "Mölndals kommun",
+      "Skara kommun",
+      "Skövde kommun",
+      "Sotenäs kommun",
+      "Stenungsunds kommun",
+      "Strömstads kommun",
+      "Tanums kommun",
+      "Tibro kommun",
+      "Tidaholms kommun",
+      "Tjörns kommun",
+      "Trollhättans kommun",
+      "Uddevalla kommun",
+      "Ulricehamns kommun",
+      "Vänersborgs kommun",
+      "Vårgårda kommun",
+      "Öckerö kommun"
+    ]
+  },
+  {
+    "id": "17",
+    "name": "Värmlands län",
+    "municipalities": [
+      "Arvika kommun",
+      "Eda kommun",
+      "Filipstads kommun",
+      "Grums kommun",
+      "Hagfors kommun",
+      "Karlstads kommun",
+      "Kil kommun",
+      "Kristinehamns kommun",
+      "Munkfors kommun",
+      "Storfors kommun",
+      "Säffle kommun",
+      "Sunne kommun",
+      "Torsby kommun",
+      "Årjängs kommun"
+    ]
+  },
+  {
+    "id": "18",
+    "name": "Örebro län",
+    "municipalities": [
+      "Askersunds kommun",
+      "Degerfors kommun",
+      "Hällefors kommun",
+      "Hallsbergs kommun",
+      "Karlskoga kommun",
+      "Kumla kommun",
+      "Laxå kommun",
+      "Lekebergs kommun",
+      "Lindesbergs kommun",
+      "Ljusnarsbergs kommun",
+      "Nora kommun",
+      "Örebro kommun"
+    ]
+  },
+  {
+    "id": "19",
+    "name": "Västmanlands län",
+    "municipalities": [
+      "Arboga kommun",
+      "Fagersta kommun",
+      "Hallstahammars kommun",
+      "Kungsörs kommun",
+      "Köping kommun",
+      "Norbergs kommun",
+      "Sala kommun",
+      "Skinnskattebergs kommun",
+      "Surahammars kommun",
+      "Västerås kommun"
+    ]
+  },
+  {
+    "id": "20",
+    "name": "Dalarnas län",
+    "municipalities": [
+      "Avesta kommun",
+      "Borlänge kommun",
+      "Falun kommun",
+      "Gagnefs kommun",
+      "Hedemora kommun",
+      "Ludvika kommun",
+      "Mora kommun",
+      "Orsa kommun",
+      "Rättviks kommun",
+      "Smedjebackens kommun",
+      "Säter kommun",
+      "Vansbro kommun",
+      "Älvdalens kommun"
+    ]
+  },
+  {
+    "id": "21",
+    "name": "Gävleborgs län",
+    "municipalities": [
+      "Gävle kommun",
+      "Hofors kommun",
+      "Ockelbo kommun",
+      "Sandvikens kommun",
+      "Bollnäs kommun",
+      "Hudiksvalls kommun",
+      "Ljusdals kommun",
+      "Nordanstigs kommun",
+      "Ovanåkers kommun",
+      "Söderhamns kommun"
+    ]
+  },
+  {
+    "id": "22",
+    "name": "Västernorrlands län",
+    "municipalities": [
+      "Härnösands kommun",
+      "Kramfors kommun",
+      "Sollefteå kommun",
+      "Sundsvalls kommun",
+      "Timrå kommun",
+      "Ånge kommun",
+      "Örnsköldsviks kommun"
+    ]
+  },
+  {
+    "id": "23",
+    "name": "Jämtlands län",
+    "municipalities": [
+      "Bergs kommun",
+      "Bräcke kommun",
+      "Härjedalens kommun",
+      "Krokoms kommun",
+      "Ragunda kommun",
+      "Strömsunds kommun",
+      "Åre kommun",
+      "Östersunds kommun"
+    ]
+  },
+  {
+    "id": "24",
+    "name": "Västerbottens län",
+    "municipalities": [
+      "Bjurholms kommun",
+      "Dorotea kommun",
+      "Malå kommun",
+      "Nordmalings kommun",
+      "Norsjö kommun",
+      "Robertsfors kommun",
+      "Skellefteå kommun",
+      "Sorsele kommun",
+      "Storuman kommun",
+      "Umeå kommun",
+      "Vindelns kommun",
+      "Vännäs kommun",
+      "Åsele kommun"
+    ]
+  },
+  {
+    "id": "25",
+    "name": "Norrbottens län",
+    "municipalities": [
+      "Arjeplogs kommun",
+      "Arvidsjaurs kommun",
+      "Bodens kommun",
+      "Gällivare kommun",
+      "Haparanda kommun",
+      "Jokkmokks kommun",
+      "Kalix kommun",
+      "Kiruna kommun",
+      "Luleå kommun",
+      "Pajala kommun",
+      "Piteå kommun",
+      "Älvsbyns kommun",
+      "Överkalix kommun",
+      "Övertorneå kommun"
+    ]
+  }
+]

@@ -1,0 +1,1132 @@
+//// ------------------------------------------------------
+//// THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+//// ------------------------------------------------------
+
+Table users {
+  id String [pk]
+  username String [unique]
+  email String [unique, not null]
+  description String
+  bankId String
+  contactNo String [unique, not null]
+  password String [not null]
+  lang Lang [not null, default: 'ENG']
+  role Role [not null, default: 'CUSTOMER']
+  avatar String
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  status status [not null, default: 'ACTIVE']
+  fcmToken String [default: '']
+  ssnId String [unique]
+  isBankIdVerified Boolean [default: false]
+  admin admins
+  brokerFirm broker_firms
+  broker brokers
+  chatSents chats [not null]
+  customer customers
+  notifications notifications [not null]
+  roomParticipants room_users [not null]
+  createdRooms rooms [not null]
+  verifications verifications [not null]
+}
+
+Table verifications {
+  id String [pk]
+  email String [not null]
+  userId String [not null]
+  otp Int [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  user users [not null]
+}
+
+Table admins {
+  id String [pk]
+  userId String [unique, not null]
+  fullName String [not null]
+  location String
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  user users [not null]
+}
+
+Table broker_firms {
+  id String [pk]
+  userId String [unique, not null]
+  name String
+  registrationId String
+  location String
+  phoneNo String
+  email String
+  website String
+  address String
+  banner String
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  bookings bookings [not null]
+  brokerFirmBids broker_bids [not null]
+  selectedbrokerFirm broker_bids [not null]
+  brokerFirmSetting broker_firm_settings
+  user users [not null]
+  brokers brokers [not null]
+  favouriteTemplates favourite_templates [not null]
+  properties properties [not null]
+  tasks tasks [not null]
+  templates templates [not null]
+  payments payments [not null]
+  propertyDocument property_documents [not null]
+  propertySales property_sales [not null]
+  goals broker_goals [not null]
+  propertyBrokers property_brokers [not null]
+  brokerFirmSubscription broker_firm_subscriptions
+  buyerBids buyer_bids [not null]
+}
+
+Table brokers {
+  id String [pk]
+  userId String [unique, not null]
+  fullName String
+  workingAreaId String [unique, not null]
+  workingArea Location
+  website String
+  address String
+  salary Float
+  comission Float
+  specialty String [default: '']
+  rating Float [default: 0]
+  bonus Float
+  registerId String [default: '']
+  brokerFirmId String [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  propertyBostings property_boostings [not null]
+  bookings bookings [not null]
+  bidsSubmitted broker_bids [not null]
+  bidsWon broker_bids [not null]
+  brokerFirm broker_firms [not null]
+  user users [not null]
+  favouriteTemplates favourite_templates [not null]
+  properties properties [not null]
+  propertyDocuments property_documents [not null]
+  tasks tasks [not null]
+  templates templates [not null]
+  propertySales property_sales [not null]
+  goals broker_goals [not null]
+  propertyBrokers property_brokers [not null]
+  brokerSchedules broker_schedules [not null]
+  buyerBids buyer_bids [not null]
+}
+
+Table customers {
+  id String [pk]
+  userId String [unique, not null]
+  fullName String
+  location String
+  address String
+  streetAddr String
+  area String
+  city String
+  zip String
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  propertyBostings property_boostings [not null]
+  sellerBookings bookings [not null]
+  buyerBookings bookings [not null]
+  brokerBids broker_bids [not null]
+  user users [not null]
+  favouriteProperties favourite_properties [not null]
+  payments payments [not null]
+  sellingProperties properties [not null]
+  buyingProperties properties [not null]
+  buyerDocuments property_documents [not null]
+  sellerDocuments property_documents [not null]
+  propertySubscriptions property_subscriptions [not null]
+  stripeCustomerId String
+  buyerBidsSeller buyer_bids [not null]
+  buyerBidsBuyer buyer_bids [not null]
+  selectedBuyerBids buyer_bids [not null]
+}
+
+Table broker_firm_settings {
+  id String [pk]
+  basicSalary Float [not null]
+  stdCommision Float [not null]
+  brokerFirmId String [unique, not null]
+  brokerFirm broker_firms [not null]
+}
+
+Table tasks {
+  id String [pk]
+  name String [not null]
+  description String [not null]
+  date DateTime [not null]
+  assignedById String
+  assignedTo String
+  status TaskStatus [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  brokerFirm broker_firms
+  broker brokers
+}
+
+Table properties {
+  id String [pk]
+  name String [not null]
+  slug String [unique]
+  description String [not null]
+  lat String [not null]
+  long String [not null]
+  address String
+  price Float [not null]
+  livingArea Float [not null]
+  floorNumber Int [default: 0]
+  monthlyFee Float [default: 0]
+  constructionYear Int [not null]
+  type HousingType [not null]
+  packageType PlanName
+  numberOfRoom Int [not null]
+  facilities String[] [not null]
+  sellerId String
+  brokerId String
+  brokerFirmId String
+  status PropertyStatus [not null, default: 'DRAFT']
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  propertyBoostings property_boostings [not null]
+  bookings bookings [not null]
+  brokerBids broker_bids [not null]
+  favouriteProperties favourite_properties [not null]
+  files files [not null]
+  brokerFirm broker_firms
+  broker brokers
+  seller customers
+  buyerId String
+  buyer customers
+  propertyAnalytics property_analytics
+  propertyDocuments property_documents [not null]
+  propertySubscription property_subscriptions
+  street String
+  zipCode String
+  propertySale property_sales
+  propertyBrokers property_brokers [not null]
+  PropertySubscriptionHistory property_subscription_histories [not null]
+  province Location
+  municipality Location
+  area Location
+  provinceId String [not null]
+  municipalityId String [not null]
+  areaId String [not null]
+  BuyerBid buyer_bids [not null]
+}
+
+Table Location {
+  id String [pk]
+  name String [not null]
+  type LocationType [not null]
+  coordinates Coordinates [not null]
+  slug String [unique]
+  popularity Int [not null, default: 0]
+  parentName String
+  parentId String
+  parent Location
+  childrens Location [not null]
+  searchableText String [not null]
+  areaProperties properties [not null]
+  municipalityProperties properties [not null]
+  provinceProperties properties [not null]
+  brokers brokers [not null]
+
+  indexes {
+    (name, parentName) [unique]
+  }
+}
+
+Table Coordinates {
+  id String [pk]
+  lat Float [not null]
+  long Float [not null]
+  location Location
+  locationId String [unique]
+}
+
+Table property_brokers {
+  id String [pk]
+  propertyId String [not null]
+  brokerId String [not null]
+  brokerFirmId String [not null]
+  property properties [not null]
+  broker brokers [not null]
+  brokerFirm broker_firms [not null]
+  startDate DateTime [default: `now()`, not null]
+  endDate DateTime [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+}
+
+Table property_sales {
+  id String [pk]
+  brokerId String [not null]
+  brokerFirmId String [not null]
+  propertyId String [unique, not null]
+  buyerId String [not null]
+  bidId String [unique, not null]
+  bid broker_bids [not null]
+  broker brokers [not null]
+  brokerFirm broker_firms [not null]
+  property properties [not null]
+  price Float [not null, default: 0]
+  brokerCommisionType BrokerBidType
+  brokerCommissionPrice Float [not null, default: 0]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  buyerBidId String [unique, not null]
+  buyerBid buyer_bids [not null]
+}
+
+Table broker_goals {
+  id String [pk]
+  name String [not null, default: '']
+  description String [default: '']
+  targetValue Float [not null, default: 0]
+  unit Int [not null, default: 0]
+  startDate DateTime [not null]
+  endDate DateTime [not null]
+  priority GoalPriority [not null, default: 'LOW']
+  reward String [default: '/NA']
+  brokerFirmId String [not null]
+  brokerFirm broker_firms [not null]
+  status BrokerGoalStatus [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  broker brokers
+  brokerId String
+}
+
+Table property_analytics {
+  id String [pk]
+  views Int [not null, default: 0]
+  interested Int [not null, default: 0]
+  daysInMarket Int [not null, default: 0]
+  propertyId String [unique, not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  property properties [not null]
+}
+
+Table files {
+  id String [pk]
+  name String
+  propertyId String
+  url String [not null]
+  type FileType [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  property properties
+  chat chats
+  chatId String
+}
+
+Table favourite_properties {
+  id String [pk]
+  customerId String [not null]
+  propertyId String [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  customer customers [not null]
+  property properties [not null]
+}
+
+Table broker_bids {
+  id String [pk]
+  propertyId String [not null]
+  brokerId String [not null]
+  customerId String [not null]
+  price Float
+  type BrokerBidType
+  name String
+  description String
+  status BrokerBidStatus [not null]
+  selectedBrokerId String
+  selectedBrokerFirmId String
+  brokerFirmId String
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  brokerFirm broker_firms
+  broker brokers [not null]
+  customer customers [not null]
+  property properties [not null]
+  selectedBrokerFirm broker_firms
+  selectedBroker brokers
+  chat chats
+  propertySale property_sales
+}
+
+Table buyer_bids {
+  id String [pk]
+  propertyId String [not null]
+  brokerId String [not null]
+  sellerId String [not null]
+  buyerId String [not null]
+  price Float [not null]
+  name String
+  description String
+  status BuyerBidStatus [not null]
+  selectedBuyerId String
+  brokerFirmId String
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  brokerFirm broker_firms
+  broker brokers [not null]
+  seller customers [not null]
+  buyer customers [not null]
+  property properties [not null]
+  selectedBuyer customers
+  chat chats
+  propertySale property_sales
+  chatId String
+  propertySaleId String
+}
+
+Table property_documents {
+  id String [pk]
+  name String
+  slug String
+  description String
+  url String [not null]
+  propertyId String [not null]
+  brokerId String
+  sellerId String
+  buyerId String
+  brokerFirmId String
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  broker brokers
+  buyer customers
+  property properties [not null]
+  seller customers
+  brokerFirm broker_firms
+}
+
+Table property_boostings {
+  id String [pk]
+  propertyId String [not null]
+  brokerId String
+  customerId String
+  subscriptionId String [not null]
+  stripeCustomerId String
+  status BoostingStatus [not null, default: 'PENDING']
+  startDate DateTime [not null]
+  endDate DateTime [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  broker brokers
+  customer customers
+  property properties [not null]
+  propertySubscription property_subscriptions
+  propertyBoostingPlan property_boosting_plans
+  payments payments [not null]
+  propertyBoostingPlanId String [not null]
+}
+
+Table property_boosting_plans {
+  id String [pk]
+  name String [not null]
+  description String [not null]
+  durationInDays Int [not null]
+  price Float [not null]
+  stripePriceId String [unique, not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  boostings property_boostings [not null]
+}
+
+Table templates {
+  id String [pk]
+  name String [not null]
+  description String [not null]
+  url String [not null]
+  brokerFirmId String
+  brokerId String
+  type TemplateType [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  favouriteTemplates favourite_templates [not null]
+  brokerFirm broker_firms
+  broker brokers
+}
+
+Table favourite_templates {
+  id String [pk]
+  brokerFirmId String
+  brokerId String
+  templateId String [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  borkerFirm broker_firms
+  broker brokers
+  template templates [not null]
+}
+
+Table blogs {
+  id String [pk]
+  name String [not null]
+  slug String [unique, not null]
+  description String [not null]
+  url String
+  tags String[] [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+}
+
+Table broker_schedules {
+  id String [pk]
+  brokerId String [not null]
+  date DateTime
+  startTime DateTime [not null]
+  endTime DateTime [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  broker brokers [not null]
+}
+
+Table bookings {
+  id String [pk]
+  buyerId String [not null]
+  sellerId String [not null]
+  brokerFirmId String
+  brokerId String [not null]
+  propertyId String
+  duration Int [not null, default: 120]
+  meetingType MeetType [not null, default: 'VIEWING']
+  name String [not null]
+  contactNo String [not null]
+  email String [not null]
+  location String [not null]
+  startTime DateTime [not null]
+  endTime DateTime [not null]
+  notes String
+  createdAt DateTime [default: `now()`, not null]
+  updateAt DateTime [not null]
+  brokerFirm broker_firms
+  broker brokers [not null]
+  buyer customers [not null]
+  seller customers [not null]
+  property properties
+}
+
+Table broker_firm_subscriptions {
+  id String [pk]
+  brokerFirmId String [unique, not null]
+  subscriptionStatus SubscriptionStatus [not null, default: 'PENDING']
+  stripeCustomerId String
+  stripeSubscriptionId String
+  expiresAt DateTime
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  cancelRequest Boolean [not null, default: false]
+  brokerFirm broker_firms
+  payments payments [not null]
+  brokerFirmSubscriptionPlan broker_firm_subscription_plans [not null]
+  brokerFirmSubscriptionPlanId String [not null]
+}
+
+Table property_subscriptions {
+  id String [pk]
+  customerId String [not null]
+  subscriptionStatus SubscriptionStatus [not null, default: 'PENDING']
+  planName PlanName [not null]
+  stripeCustomerId String
+  expiresAt DateTime [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  cancelRequest Boolean [not null, default: false]
+  propertyId String [unique, not null]
+  customer customers [not null]
+  payments payments [not null]
+  property properties
+  propertyBostings property_boostings [not null]
+  propertySubscriptionPlan property_subscription_plans
+  propertySubscriptionPlanId String [not null]
+  subscriptionPlanPrice property_subscription_plan_prices [not null]
+  subscriptionPlanPriceId String [not null]
+  propertySubscriptionHistories property_subscription_histories [not null]
+}
+
+Table property_subscription_histories {
+  id String [pk]
+  propertyId String [not null]
+  propertySubscriptionId String [not null]
+  propertySubscriptionPlanId String [not null]
+  subscriptionPlanPriceId String [not null]
+  property properties [not null]
+  propertySubscription property_subscriptions [not null]
+  subscriptionPlanPrice property_subscription_plan_prices [not null]
+  propertySubscriptionPlan property_subscription_plans
+  isActive Boolean [not null, default: false]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+
+  indexes {
+    (propertyId, propertySubscriptionPlanId) [unique]
+  }
+}
+
+Table broker_firm_subscription_plans {
+  id String [pk]
+  stripePriceId String [unique, not null]
+  status SubscriptionPlanStatus [not null, default: 'ACTIVE']
+  planName PlanName [not null]
+  name String [not null]
+  slug String [unique]
+  description String [not null]
+  featuresList String[] [not null]
+  trialPeriodDays Int [not null, default: 0]
+  createdAt DateTime [default: `now()`, not null]
+  price Float [not null, default: 0]
+  updatedAt DateTime [not null]
+  subscriptions broker_firm_subscriptions [not null]
+}
+
+Table property_subscription_plan_prices {
+  id String [pk]
+  stripePriceId String [unique, not null]
+  price Float [not null, default: 0]
+  range Int [not null, default: 0]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  propertySubscriptionPlan property_subscription_plans
+  propertySubscriptionPlanId String [not null]
+  propertySubscriptions property_subscriptions [not null]
+  propertySubscriptionHistories property_subscription_histories [not null]
+}
+
+Table property_subscription_plans {
+  id String [pk]
+  status SubscriptionPlanStatus [not null, default: 'ACTIVE']
+  planName PlanName [not null]
+  name String [not null]
+  slug String [unique]
+  description String [not null]
+  featuresList String[] [not null]
+  tag String [default: '']
+  durationInDays Int [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  subscriptions property_subscriptions [not null]
+  prices property_subscription_plan_prices [not null]
+  propertySubscriptionHistories property_subscription_histories [not null]
+}
+
+Table payments {
+  id String [pk]
+  customerId String
+  brokerFirmId String
+  amount Float [not null]
+  type PaymentType [not null]
+  currency String [not null]
+  paymentDate DateTime [not null]
+  paymentStatus PaymentStatus [not null]
+  propertySubscritionId String
+  brokerFirmSubscriptionId String
+  subscriptionPlanId String
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  customer customers
+  brokerFirm broker_firms
+  propertySubscription property_subscriptions
+  brokerFirmSubscription broker_firm_subscriptions
+  propertyBoostingId String
+  propertyBoosting property_boostings
+}
+
+Table notifications {
+  id String [pk]
+  userId String [not null]
+  title String [not null]
+  body String [not null]
+  data String
+  type NotificationType [not null, default: 'SYSTEM']
+  actionUrl String [default: '']
+  fcmToken String [not null, default: '']
+  read Boolean [not null, default: false]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  user users [not null]
+}
+
+Table room_users {
+  id String [pk]
+  roomId String [not null]
+  userId String [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  room rooms [not null]
+  user users [not null]
+
+  indexes {
+    (userId, roomId) [unique]
+  }
+}
+
+Table rooms {
+  id String [pk]
+  type RoomType [not null, default: 'GROUP']
+  name String
+  description String
+  img String
+  creatorId String [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  userId String
+  lastMessageId String [unique]
+  lastMessage chats
+  participants room_users [not null]
+  creator users [not null]
+  chats chats [not null]
+}
+
+Table chats {
+  id String [pk]
+  senderId String [not null]
+  roomId String [not null]
+  message String [not null, default: '']
+  brokerBidId String [unique]
+  brokerBid broker_bids
+  images files [not null]
+  isRead Boolean [not null, default: false]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  lastMessage rooms
+  sender users [not null]
+  room rooms [not null]
+  buyerBidId String [unique]
+  buyerBid buyer_bids
+}
+
+Table logs {
+  id String [pk]
+  success Boolean [not null, default: false]
+  message String [not null, default: '']
+  route String [not null, default: '']
+  stack String [not null, default: '']
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+}
+
+Table AllBroker_Firm {
+  brokerfirmbidsId String [ref: > broker_bids.id]
+  buyerbidsId String [ref: > buyer_bids.id]
+}
+
+Table BrokerBid_Broker {
+  bidssubmittedId String [ref: > broker_bids.id]
+  buyerbidsId String [ref: > buyer_bids.id]
+}
+
+Table seller {
+  sellerbookingsId String [ref: > bookings.id]
+  sellingpropertiesId String [ref: > properties.id]
+}
+
+Table buyer {
+  buyerbookingsId String [ref: > bookings.id]
+  buyingpropertiesId String [ref: > properties.id]
+}
+
+Enum LocationType {
+  COUNTRY
+  PROVINCE
+  MUNICIPALITY
+  AREA
+}
+
+Enum BrokerGoalStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  PARTIALLY_ACHIEVED
+  ACHIEVED
+  OVERACHIEVED
+  FAILED
+}
+
+Enum GoalPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+Enum BrokerBidType {
+  PERCENTAGE
+  FIXED
+}
+
+Enum MeetType {
+  VIEWING
+  ONLINE
+  CONTACT_SINGLE_OFFICE
+}
+
+Enum PaymentType {
+  BOOSTING
+  BROKER_FIRM
+  PROPERTY
+}
+
+Enum NotificationType {
+  SYSTEM
+  MESSAGE
+  ADMIN
+  PAYMENT
+  UPDATE
+}
+
+Enum PlanType {
+  SUBSRIPTION_CUSTOMER
+  SUBSCRIPTION_BROKER_FIRM
+}
+
+Enum Role {
+  SUPER_ADMIN
+  ADMIN
+  BROKER_FIRM
+  BROKER
+  CUSTOMER
+}
+
+Enum status {
+  ACTIVE
+  INACTIVE
+  BLOCKED
+  AVAILABLE
+  UNAVAILABLE
+  ON_RIDE
+}
+
+Enum Lang {
+  ENG
+  ARB
+}
+
+Enum RoomType {
+  PRIVATE
+  GROUP
+}
+
+Enum HousingType {
+  APARTMENT
+  STUDIO
+  PENTHOUSE
+  DUPLEX
+  TRIPLEX
+  CONDOMINIUM
+  VILLA
+  HOUSE
+  COTTAGE
+  HOLIDAY_HOME
+  TOWNHOUSE
+  SEMI_DETACHED_HOUSE
+  CHAIN_HOUSE
+  FARM_HOUSE
+  FOREST_PROPERTY
+  BUNGALOW
+  MOBILE_HOME
+  TINY_HOUSE
+  LOFT
+  PLOT_LAND
+  COMMERCIAL_PROPERTY
+  NEW_PRODUCTION
+}
+
+Enum FileType {
+  DOC
+  IMAGE
+  VIDEO
+}
+
+Enum PropertyStatus {
+  DRAFT
+  UPCOMING
+  FOR_SALE
+  UNDER_OFFER
+  SOLD
+  OFF_MARKET
+}
+
+Enum TemplateType {
+  RENTAL
+  BUY
+  SELL
+  AGGREMENT
+  CERTIFICATE
+}
+
+Enum BrokerBidStatus {
+  SUBMITTED
+  REJECTED
+  APPROVED
+  EXPIRED
+}
+
+Enum BuyerBidStatus {
+  SUBMITTED
+  REJECTED
+  APPROVED
+  EXPIRED
+}
+
+Enum SubscriptionPlanStatus {
+  ACTIVE
+  INACTIVE
+}
+
+Enum SubscriptionStatus {
+  PENDING
+  ACTIVE
+  EXPIRED
+  CANCELED
+  PAST_DUE
+  UNPAID
+  TRIALING
+}
+
+Enum PaymentMethod {
+  STRIPE
+  PAYPAL
+}
+
+Enum PaymentStatus {
+  REQUIRES_PAYMENT_METHOD
+  REQUIRES_CONFIRMATION
+  REQUIRES_ACTION
+  PROCESSING
+  REQUIRES_CAPTURE
+  CANCELED
+  SUCCEEDED
+  REFUNDED
+  PARTIALLY_REFUNDED
+  FAILED
+}
+
+Enum Currency {
+  USD
+  EUR
+  GBP
+  AUD
+  CAD
+  JPY
+}
+
+Enum PlanName {
+  BASIC
+  POPULAR
+  PREMIUM
+  MAX
+}
+
+Enum AdvertiseStatus {
+  ACTIVE
+  INACTIVE
+  WAITING
+}
+
+Enum TaskStatus {
+  ASSIGNED
+  PROGRESS
+  UPCOMING
+  EXPIRED
+  COMPLETED
+}
+
+Enum BoostingStatus {
+  PENDING
+  ACTIVE
+  EXPIRED
+  CANCELED
+  PAST_DUE
+  UNPAID
+  TRIALING
+}
+
+Ref: verifications.userId > users.id
+
+Ref: admins.userId - users.id
+
+Ref: broker_firms.userId - users.id
+
+Ref: brokers.workingAreaId > Location.id
+
+Ref: brokers.brokerFirmId > broker_firms.id
+
+Ref: brokers.userId - users.id
+
+Ref: customers.userId - users.id
+
+Ref: broker_firm_settings.brokerFirmId - broker_firms.id
+
+Ref: tasks.assignedById > broker_firms.id
+
+Ref: tasks.assignedTo > brokers.id
+
+Ref: properties.brokerFirmId > broker_firms.id
+
+Ref: properties.brokerId > brokers.id
+
+Ref: properties.sellerId > customers.id [delete: Cascade]
+
+Ref: properties.buyerId > customers.id [delete: Cascade]
+
+Ref: properties.provinceId > Location.id
+
+Ref: properties.municipalityId > Location.id
+
+Ref: properties.areaId > Location.id
+
+Ref: Location.parentId - Location.id
+
+Ref: Coordinates.locationId > Location.id
+
+Ref: property_brokers.propertyId > properties.id
+
+Ref: property_brokers.brokerId > brokers.id
+
+Ref: property_brokers.brokerFirmId > broker_firms.id
+
+Ref: property_sales.bidId - broker_bids.id
+
+Ref: property_sales.brokerId > brokers.id
+
+Ref: property_sales.brokerFirmId > broker_firms.id
+
+Ref: property_sales.propertyId - properties.id
+
+Ref: property_sales.buyerBidId - buyer_bids.id
+
+Ref: broker_goals.brokerFirmId > broker_firms.id
+
+Ref: broker_goals.brokerId > brokers.id
+
+Ref: property_analytics.propertyId - properties.id
+
+Ref: files.propertyId > properties.id
+
+Ref: files.chatId > chats.id
+
+Ref: favourite_properties.customerId > customers.id
+
+Ref: favourite_properties.propertyId > properties.id
+
+Ref: broker_bids.brokerFirmId > broker_firms.id
+
+Ref: broker_bids.brokerId > brokers.id
+
+Ref: broker_bids.customerId > customers.id
+
+Ref: broker_bids.propertyId > properties.id
+
+Ref: broker_bids.selectedBrokerFirmId > broker_firms.id
+
+Ref: broker_bids.selectedBrokerId > brokers.id
+
+Ref: buyer_bids.brokerFirmId > broker_firms.id
+
+Ref: buyer_bids.brokerId > brokers.id
+
+Ref: buyer_bids.sellerId > customers.id
+
+Ref: buyer_bids.buyerId > customers.id
+
+Ref: buyer_bids.propertyId > properties.id
+
+Ref: buyer_bids.selectedBuyerId > customers.id
+
+Ref: property_documents.brokerId > brokers.id
+
+Ref: property_documents.buyerId > customers.id
+
+Ref: property_documents.propertyId > properties.id
+
+Ref: property_documents.sellerId > customers.id
+
+Ref: property_documents.brokerFirmId > broker_firms.id
+
+Ref: property_boostings.brokerId > brokers.id
+
+Ref: property_boostings.customerId > customers.id
+
+Ref: property_boostings.propertyId > properties.id
+
+Ref: property_boostings.subscriptionId > property_subscriptions.id
+
+Ref: property_boostings.propertyBoostingPlanId > property_boosting_plans.id
+
+Ref: templates.brokerFirmId > broker_firms.id
+
+Ref: templates.brokerId > brokers.id
+
+Ref: favourite_templates.brokerFirmId > broker_firms.id
+
+Ref: favourite_templates.brokerId > brokers.id
+
+Ref: favourite_templates.templateId > templates.id
+
+Ref: broker_schedules.brokerId > brokers.id
+
+Ref: bookings.brokerFirmId > broker_firms.id
+
+Ref: bookings.brokerId > brokers.id
+
+Ref: bookings.buyerId > customers.id
+
+Ref: bookings.sellerId > customers.id
+
+Ref: bookings.propertyId > properties.id
+
+Ref: broker_firm_subscriptions.brokerFirmId - broker_firms.id
+
+Ref: broker_firm_subscriptions.brokerFirmSubscriptionPlanId > broker_firm_subscription_plans.id
+
+Ref: property_subscriptions.customerId > customers.id
+
+Ref: property_subscriptions.propertyId - properties.id
+
+Ref: property_subscriptions.propertySubscriptionPlanId > property_subscription_plans.id
+
+Ref: property_subscriptions.subscriptionPlanPriceId > property_subscription_plan_prices.id
+
+Ref: property_subscription_histories.propertyId > properties.id
+
+Ref: property_subscription_histories.propertySubscriptionId > property_subscriptions.id
+
+Ref: property_subscription_histories.subscriptionPlanPriceId > property_subscription_plan_prices.id
+
+Ref: property_subscription_histories.propertySubscriptionPlanId > property_subscription_plans.id
+
+Ref: property_subscription_plan_prices.propertySubscriptionPlanId > property_subscription_plans.id
+
+Ref: payments.customerId > customers.id
+
+Ref: payments.brokerFirmId > broker_firms.id
+
+Ref: payments.propertySubscritionId > property_subscriptions.id
+
+Ref: payments.brokerFirmSubscriptionId > broker_firm_subscriptions.id
+
+Ref: payments.propertyBoostingId > property_boostings.id
+
+Ref: notifications.userId > users.id
+
+Ref: room_users.roomId > rooms.id
+
+Ref: room_users.userId > users.id
+
+Ref: rooms.lastMessageId - chats.id
+
+Ref: rooms.creatorId > users.id
+
+Ref: chats.brokerBidId - broker_bids.id
+
+Ref: chats.senderId > users.id
+
+Ref: chats.roomId - rooms.id
+
+Ref: chats.buyerBidId - buyer_bids.id

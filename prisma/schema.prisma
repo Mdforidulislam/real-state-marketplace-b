@@ -1,0 +1,1116 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+generator dbml {
+  provider = "prisma-dbml-generator"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String         @id @default(uuid())
+  username         String?        @unique
+  email            String         @unique
+  description      String?
+  bankId           String?
+  contactNo        String         @unique
+  password         String
+  lang             Lang           @default(ENG)
+  role             Role           @default(CUSTOMER)
+  avatar           String?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  status           status         @default(ACTIVE)
+  fcmToken         String?        @default("")
+  ssnId            String?        @unique
+  isBankIdVerified Boolean?       @default(false)
+  admin            Admin?
+  brokerFirm       BrokerFirm?
+  broker           Broker?
+  chatSents        Chat[]         @relation("SenderRelation")
+  customer         Customer?
+  notifications    Notification[]
+  roomParticipants RoomUser[]
+  createdRooms     Room[]         @relation("CreatorRelation")
+  verifications    Verification[]
+
+  @@index([email, role, status, createdAt])
+  @@map("users")
+}
+
+model Verification {
+  id        String   @id @default(uuid())
+  email     String
+  userId    String
+  otp       Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([userId, email, createdAt])
+  @@map("verifications")
+}
+
+model Admin {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  fullName  String
+  location  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@map("admins")
+}
+
+model BrokerFirm {
+  id                     String                  @id @default(uuid())
+  userId                 String                  @unique
+  name                   String?
+  registrationId         String?
+  location               String?
+  phoneNo                String?
+  email                  String?
+  website                String?
+  address                String?
+  banner                 String?
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+  bookings               Booking[]
+  brokerFirmBids         BrokerBid[]             @relation("AllBroker_Firm")
+  selectedbrokerFirm     BrokerBid[]             @relation("SelectedBrokerFirm")
+  brokerFirmSetting      BrokerFirmSetting?
+  user                   User                    @relation(fields: [userId], references: [id])
+  brokers                Broker[]
+  favouriteTemplates     FavouriteTemplate[]
+  properties             Property[]
+  tasks                  Task[]
+  templates              Template[]
+  payments               Payment[]
+  propertyDocument       PropertyDocument[]
+  propertySales          PropertySale[]
+  goals                  BrokerGoal[]
+  propertyBrokers        PropertyBroker[]
+  brokerFirmSubscription BrokerFirmSubscription?
+  buyerBids              BuyerBid[]              @relation("AllBroker_Firm")
+
+  @@index([createdAt])
+  @@map("broker_firms")
+}
+
+model Broker {
+  id                 String              @id @default(uuid())
+  userId             String              @unique
+  fullName           String?
+  workingAreaId      String              @unique
+  workingArea        Location?           @relation(fields: [workingAreaId], references: [id])
+  website            String?
+  address            String?
+  salary             Float?
+  comission          Float?
+  specialty          String?             @default("")
+  rating             Float?              @default(0)
+  bonus              Float?
+  registerId         String?             @default("")
+  brokerFirmId       String
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  propertyBostings   PropertyBoosting[]
+  bookings           Booking[]
+  bidsSubmitted      BrokerBid[]         @relation("BrokerBid_Broker")
+  bidsWon            BrokerBid[]         @relation("SelectedBroker")
+  brokerFirm         BrokerFirm          @relation(fields: [brokerFirmId], references: [id])
+  user               User                @relation(fields: [userId], references: [id])
+  favouriteTemplates FavouriteTemplate[]
+  properties         Property[]
+  propertyDocuments  PropertyDocument[]
+  tasks              Task[]
+  templates          Template[]
+  propertySales      PropertySale[]
+  goals              BrokerGoal[]
+  propertyBrokers    PropertyBroker[]
+  brokerSchedules    BrokerSchedule[]
+  buyerBids          BuyerBid[]          @relation("BrokerBid_Broker")
+
+  @@index([brokerFirmId])
+  @@index([rating])
+  @@index([createdAt])
+  @@map("brokers")
+}
+
+model Customer {
+  id         String   @id @default(uuid())
+  userId     String   @unique
+  fullName   String?
+  location   String?
+  address    String?
+  streetAddr String?
+  area       String?
+  city       String?
+  zip        String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  propertyBostings      PropertyBoosting[]
+  sellerBookings        Booking[]              @relation("seller")
+  buyerBookings         Booking[]              @relation("buyer")
+  brokerBids            BrokerBid[]
+  user                  User                   @relation(fields: [userId], references: [id])
+  favouriteProperties   FavouriteProperty[]
+  payments              Payment[]
+  sellingProperties     Property[]             @relation("seller")
+  buyingProperties      Property[]             @relation("buyer")
+  buyerDocuments        PropertyDocument[]     @relation("Buyer")
+  sellerDocuments       PropertyDocument[]     @relation("Seller")
+  propertySubscriptions PropertySubscription[]
+  stripeCustomerId      String?
+  buyerBidsSeller       BuyerBid[]             @relation("All_Customers")
+  buyerBidsBuyer        BuyerBid[]             @relation("All_Buyers")
+  selectedBuyerBids     BuyerBid[]             @relation("SelectedBuyer")
+
+  @@index([createdAt])
+  @@map("customers")
+}
+
+model BrokerFirmSetting {
+  id           String     @id @default(uuid())
+  basicSalary  Float
+  stdCommision Float
+  brokerFirmId String     @unique
+  brokerFirm   BrokerFirm @relation(fields: [brokerFirmId], references: [id])
+
+  @@map("broker_firm_settings")
+}
+
+model Task {
+  id           String      @id @default(uuid())
+  name         String
+  description  String
+  date         DateTime
+  assignedById String?
+  assignedTo   String?
+  status       TaskStatus
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  brokerFirm   BrokerFirm? @relation(fields: [assignedById], references: [id])
+  broker       Broker?     @relation(fields: [assignedTo], references: [id])
+
+  @@index([assignedById])
+  @@index([status, date])
+  @@index([date])
+  @@index([assignedTo])
+  @@map("tasks")
+}
+
+model Property {
+  id                          String                        @id @default(uuid())
+  name                        String
+  slug                        String?                       @unique
+  description                 String
+  lat                         String
+  long                        String
+  address                     String?
+  price                       Float
+  livingArea                  Float
+  floorNumber                 Int?                          @default(0)
+  monthlyFee                  Float?                        @default(0)
+  constructionYear            Int
+  type                        HousingType
+  packageType                 PlanName?
+  numberOfRoom                Int
+  facilities                  String[]
+  sellerId                    String?
+  brokerId                    String?
+  brokerFirmId                String?
+  status                      PropertyStatus                @default(DRAFT)
+  createdAt                   DateTime                      @default(now())
+  updatedAt                   DateTime                      @updatedAt
+  propertyBoostings           PropertyBoosting[]
+  bookings                    Booking[]
+  brokerBids                  BrokerBid[]
+  favouriteProperties         FavouriteProperty[]
+  files                       File[]
+  brokerFirm                  BrokerFirm?                   @relation(fields: [brokerFirmId], references: [id])
+  broker                      Broker?                       @relation(fields: [brokerId], references: [id])
+  seller                      Customer?                     @relation(fields: [sellerId], references: [id], name: "seller", onUpdate: Cascade, onDelete: Cascade)
+  buyerId                     String?
+  buyer                       Customer?                     @relation(fields: [buyerId], references: [id], name: "buyer", onUpdate: Cascade, onDelete: Cascade)
+  propertyAnalytics           PropertyAnalytics?
+  propertyDocuments           PropertyDocument[]
+  propertySubscription        PropertySubscription?
+  street                      String?
+  zipCode                     String?
+  // boostings            Boosting[]
+  propertySale                PropertySale?
+  propertyBrokers             PropertyBroker[]
+  PropertySubscriptionHistory PropertySubscriptionHistory[]
+  province                    Location?                     @relation(fields: [provinceId], references: [id], name: "province")
+  municipality                Location?                     @relation(fields: [municipalityId], references: [id], name: "municipality")
+  area                        Location?                     @relation(fields: [areaId], references: [id], name: "area")
+  provinceId                  String
+  municipalityId              String
+  areaId                      String
+  BuyerBid                    BuyerBid[]
+
+  @@index([status])
+  @@index([type])
+  @@index([brokerFirmId])
+  @@index([createdAt])
+  @@index([sellerId])
+  @@index([buyerId])
+  @@index([provinceId])
+  @@index([areaId])
+  @@index([municipalityId])
+  @@map("properties")
+}
+
+model Location {
+  id                     String        @id @default(uuid())
+  name                   String
+  type                   LocationType
+  coordinates            Coordinates[]
+  slug                   String?       @unique
+  popularity             Int           @default(0)
+  parentName             String?
+  parentId               String?
+  parent                 Location?     @relation("LocationHierarchy", fields: [parentId], references: [id])
+  childrens              Location[]    @relation("LocationHierarchy")
+  searchableText         String
+  areaProperties         Property[]    @relation(name: "area")
+  municipalityProperties Property[]    @relation(name: "municipality")
+  provinceProperties     Property[]    @relation(name: "province")
+  brokers                Broker[]
+
+  @@unique([name, parentName])
+  @@index([type])
+  @@index([searchableText])
+}
+
+enum LocationType {
+  // Top-level
+  COUNTRY
+
+  PROVINCE
+
+  // 2nd Level (Kommuner / Municipalities)
+  MUNICIPALITY
+
+  // Suburbs, districts, or neighborhoods (e.g., "Spånga-Tensta")
+  AREA
+}
+
+model Coordinates {
+  id         String    @id @default(uuid())
+  lat        Float
+  long       Float
+  location   Location? @relation(fields: [locationId], references: [id])
+  locationId String?   @unique
+
+  @@index([lat, long])
+}
+
+model PropertyBroker {
+  id           String     @id @default(uuid())
+  propertyId   String
+  brokerId     String
+  brokerFirmId String
+  property     Property   @relation(fields: [propertyId], references: [id])
+  broker       Broker     @relation(fields: [brokerId], references: [id])
+  brokerFirm   BrokerFirm @relation(fields: [brokerFirmId], references: [id])
+  startDate    DateTime   @default(now())
+  endDate      DateTime
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([propertyId])
+  @@index([brokerId])
+  @@index([brokerFirmId])
+  @@index([startDate, endDate])
+  @@map("property_brokers")
+}
+
+model PropertySale {
+  id                    String         @id @default(uuid())
+  brokerId              String
+  brokerFirmId          String
+  propertyId            String         @unique
+  buyerId               String
+  bidId                 String         @unique
+  bid                   BrokerBid      @relation(fields: [bidId], references: [id])
+  broker                Broker         @relation(fields: [brokerId], references: [id])
+  brokerFirm            BrokerFirm     @relation(fields: [brokerFirmId], references: [id])
+  property              Property       @relation(fields: [propertyId], references: [id])
+  price                 Float          @default(0)
+  brokerCommisionType   BrokerBidType?
+  brokerCommissionPrice Float          @default(0)
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
+  buyerBidId            String         @unique
+  buyerBid              BuyerBid       @relation(fields: [buyerBidId], references: [id])
+
+  @@index([brokerId])
+  @@index([brokerFirmId])
+  @@index([buyerId])
+  @@index([createdAt])
+  @@map("property_sales")
+}
+
+model BrokerGoal {
+  id           String           @id @default(uuid())
+  name         String           @default("")
+  description  String?          @default("")
+  targetValue  Float            @default(0)
+  unit         Int              @default(0)
+  startDate    DateTime
+  endDate      DateTime
+  priority     GoalPriority     @default(LOW)
+  reward       String?          @default("/NA")
+  // brokerId     String
+  brokerFirmId String
+  // broker       Broker           @relation(fields: [brokerId], references: [id])
+  brokerFirm   BrokerFirm       @relation(fields: [brokerFirmId], references: [id])
+  status       BrokerGoalStatus
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  broker       Broker?          @relation(fields: [brokerId], references: [id])
+  brokerId     String?
+
+  @@index([brokerFirmId])
+  @@index([brokerId])
+  @@index([status])
+  @@index([startDate, endDate])
+  @@map("broker_goals")
+}
+
+enum BrokerGoalStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  PARTIALLY_ACHIEVED
+  ACHIEVED
+  OVERACHIEVED
+  FAILED
+}
+
+enum GoalPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model PropertyAnalytics {
+  id           String   @id @default(uuid())
+  views        Int      @default(0)
+  interested   Int      @default(0)
+  daysInMarket Int      @default(0)
+  propertyId   String   @unique
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  property     Property @relation(fields: [propertyId], references: [id])
+
+  @@index([views])
+  @@index([interested])
+  @@map("property_analytics")
+}
+
+model File {
+  id         String    @id @default(uuid())
+  name       String?
+  propertyId String?
+  url        String
+  type       FileType
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  property   Property? @relation(fields: [propertyId], references: [id])
+  chat       Chat?     @relation(fields: [chatId], references: [id])
+  chatId     String?
+
+  @@index([propertyId])
+  @@index([chatId])
+  @@map("files")
+}
+
+model FavouriteProperty {
+  id         String   @id @default(uuid())
+  customerId String
+  propertyId String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  customer   Customer @relation(fields: [customerId], references: [id])
+  property   Property @relation(fields: [propertyId], references: [id])
+
+  @@index([customerId])
+  @@index([propertyId])
+  @@map("favourite_properties")
+}
+
+enum BrokerBidType {
+  PERCENTAGE
+  FIXED
+}
+
+model BrokerBid {
+  id                   String          @id @default(uuid())
+  propertyId           String
+  brokerId             String
+  customerId           String
+  price                Float?
+  type                 BrokerBidType?
+  name                 String?
+  description          String?
+  status               BrokerBidStatus
+  selectedBrokerId     String?
+  selectedBrokerFirmId String?
+  brokerFirmId         String?
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+  brokerFirm           BrokerFirm?     @relation("AllBroker_Firm", fields: [brokerFirmId], references: [id])
+  broker               Broker          @relation("BrokerBid_Broker", fields: [brokerId], references: [id])
+  customer             Customer        @relation(fields: [customerId], references: [id])
+  property             Property        @relation(fields: [propertyId], references: [id])
+  selectedBrokerFirm   BrokerFirm?     @relation("SelectedBrokerFirm", fields: [selectedBrokerFirmId], references: [id])
+  selectedBroker       Broker?         @relation("SelectedBroker", fields: [selectedBrokerId], references: [id])
+  chat                 Chat?
+  propertySale         PropertySale?
+
+  @@index([propertyId])
+  @@index([brokerId])
+  @@index([customerId])
+  @@index([createdAt])
+  @@map("broker_bids")
+}
+
+model BuyerBid {
+  id              String         @id @default(uuid())
+  propertyId      String
+  brokerId        String
+  sellerId        String
+  buyerId         String
+  price           Float
+  name            String?
+  description     String?
+  status          BuyerBidStatus
+  selectedBuyerId String?
+  brokerFirmId    String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  brokerFirm      BrokerFirm?    @relation("AllBroker_Firm", fields: [brokerFirmId], references: [id])
+  broker          Broker         @relation("BrokerBid_Broker", fields: [brokerId], references: [id])
+  seller          Customer       @relation("All_Customers", fields: [sellerId], references: [id])
+  buyer           Customer       @relation("All_Buyers", fields: [buyerId], references: [id])
+  property        Property       @relation(fields: [propertyId], references: [id])
+  selectedBuyer   Customer?      @relation("SelectedBuyer", fields: [selectedBuyerId], references: [id])
+  chat            Chat?
+  propertySale    PropertySale?
+  chatId          String?
+  propertySaleId  String?
+
+  @@index([propertyId])
+  @@index([brokerId])
+  @@index([sellerId])
+  @@index([createdAt])
+  @@map("buyer_bids")
+}
+
+model PropertyDocument {
+  id           String      @id @default(uuid())
+  name         String?
+  slug         String?
+  description  String?
+  url          String
+  propertyId   String
+  brokerId     String?
+  sellerId     String?
+  buyerId      String?
+  brokerFirmId String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  broker       Broker?     @relation(fields: [brokerId], references: [id])
+  buyer        Customer?   @relation("Buyer", fields: [buyerId], references: [id])
+  property     Property    @relation(fields: [propertyId], references: [id])
+  seller       Customer?   @relation("Seller", fields: [sellerId], references: [id])
+  brokerFirm   BrokerFirm? @relation(fields: [brokerFirmId], references: [id])
+
+  @@index([propertyId])
+  @@index([brokerId])
+  @@index([sellerId])
+  @@index([buyerId])
+  @@map("property_documents")
+}
+
+model PropertyBoosting {
+  id               String         @id @default(uuid())
+  propertyId       String
+  brokerId         String?
+  customerId       String?
+  subscriptionId   String
+  stripeCustomerId String?
+  status           BoostingStatus @default(PENDING)
+
+  startDate DateTime
+  endDate   DateTime
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  broker               Broker?               @relation(fields: [brokerId], references: [id])
+  customer             Customer?             @relation(fields: [customerId], references: [id])
+  property             Property              @relation(fields: [propertyId], references: [id])
+  propertySubscription PropertySubscription? @relation(fields: [subscriptionId], references: [id])
+
+  propertyBoostingPlan   PropertyBoostingPlan? @relation(fields: [propertyBoostingPlanId], references: [id])
+  payments               Payment[]             @relation(name: "boosting_payment")
+  propertyBoostingPlanId String
+
+  @@index([propertyId])
+  @@index([brokerId])
+  @@index([customerId])
+  @@index([status])
+  @@map("property_boostings")
+}
+
+model PropertyBoostingPlan {
+  id             String             @id @default(uuid())
+  name           String
+  description    String
+  durationInDays Int
+  price          Float
+  stripePriceId  String             @unique
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  boostings      PropertyBoosting[]
+
+  @@map("property_boosting_plans")
+}
+
+model Template {
+  id                 String              @id @default(uuid())
+  name               String
+  description        String
+  url                String
+  brokerFirmId       String?
+  brokerId           String?
+  type               TemplateType
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  favouriteTemplates FavouriteTemplate[]
+  brokerFirm         BrokerFirm?         @relation(fields: [brokerFirmId], references: [id])
+  broker             Broker?             @relation(fields: [brokerId], references: [id])
+
+  @@index([brokerFirmId])
+  @@index([brokerId])
+  @@index([type])
+  @@map("templates")
+}
+
+model FavouriteTemplate {
+  id           String      @id @default(uuid())
+  brokerFirmId String?
+  brokerId     String?
+  templateId   String
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  borkerFirm   BrokerFirm? @relation(fields: [brokerFirmId], references: [id])
+  broker       Broker?     @relation(fields: [brokerId], references: [id])
+  template     Template    @relation(fields: [templateId], references: [id])
+
+  @@index([brokerFirmId])
+  @@index([brokerId])
+  @@index([templateId])
+  @@map("favourite_templates")
+}
+
+model Blog {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String   @unique
+  description String
+  url         String?
+  tags        String[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([createdAt])
+  @@map("blogs")
+}
+
+model BrokerSchedule {
+  id        String    @id @default(uuid())
+  brokerId  String
+  date      DateTime?
+  startTime DateTime // working slot start
+  endTime   DateTime // working slot end
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  broker Broker @relation(fields: [brokerId], references: [id])
+
+  @@index([brokerId])
+  @@index([date])
+  @@map("broker_schedules")
+}
+
+enum MeetType {
+  VIEWING
+  ONLINE
+  CONTACT_SINGLE_OFFICE
+}
+
+model Booking {
+  id           String   @id @default(uuid())
+  buyerId      String
+  sellerId     String
+  brokerFirmId String?
+  brokerId     String
+  propertyId   String?
+  duration     Int      @default(120) // duration in minutes (2 hours)
+  meetingType  MeetType @default(VIEWING)
+  name         String
+  contactNo    String
+  email        String
+  location     String
+  startTime    DateTime // slot start
+  endTime      DateTime // slot end
+  notes        String?
+  createdAt    DateTime @default(now())
+  updateAt     DateTime @updatedAt
+
+  brokerFirm BrokerFirm? @relation(fields: [brokerFirmId], references: [id])
+  broker     Broker      @relation(fields: [brokerId], references: [id])
+  buyer      Customer    @relation(name: "buyer", fields: [buyerId], references: [id])
+  seller     Customer    @relation(name: "seller", fields: [sellerId], references: [id])
+  property   Property?   @relation(fields: [propertyId], references: [id])
+
+  @@index([brokerId])
+  @@index([propertyId])
+  @@index([buyerId])
+  @@index([meetingType])
+  @@map("bookings")
+}
+
+model BrokerFirmSubscription {
+  id                           String                     @id @default(uuid())
+  brokerFirmId                 String                     @unique
+  subscriptionStatus           SubscriptionStatus         @default(PENDING)
+  stripeCustomerId             String?
+  stripeSubscriptionId         String?
+  expiresAt                    DateTime?
+  createdAt                    DateTime                   @default(now())
+  updatedAt                    DateTime                   @updatedAt
+  cancelRequest                Boolean                    @default(false)
+  brokerFirm                   BrokerFirm?                @relation(fields: [brokerFirmId], references: [id])
+  payments                     Payment[]                  @relation(name: "broker_firm_subscription")
+  brokerFirmSubscriptionPlan   BrokerFirmSubscriptionPlan @relation(fields: [brokerFirmSubscriptionPlanId], references: [id])
+  brokerFirmSubscriptionPlanId String
+
+  @@index([subscriptionStatus])
+  @@index([expiresAt])
+  @@map("broker_firm_subscriptions")
+}
+
+model PropertySubscription {
+  id                            String                        @id @default(uuid())
+  customerId                    String
+  subscriptionStatus            SubscriptionStatus            @default(PENDING)
+  planName                      PlanName
+  stripeCustomerId              String?
+  expiresAt                     DateTime
+  createdAt                     DateTime                      @default(now())
+  updatedAt                     DateTime                      @updatedAt
+  cancelRequest                 Boolean                       @default(false)
+  propertyId                    String                        @unique
+  customer                      Customer                      @relation(fields: [customerId], references: [id])
+  payments                      Payment[]                     @relation(name: "property_subscription")
+  property                      Property?                     @relation(fields: [propertyId], references: [id])
+  propertyBostings              PropertyBoosting[]
+  propertySubscriptionPlan      PropertySubscriptionPlan?     @relation(fields: [propertySubscriptionPlanId], references: [id])
+  propertySubscriptionPlanId    String
+  subscriptionPlanPrice         PropertySubscriptionPlanPrice @relation(fields: [subscriptionPlanPriceId], references: [id])
+  subscriptionPlanPriceId       String
+  propertySubscriptionHistories PropertySubscriptionHistory[]
+
+  @@index([customerId])
+  @@index([propertyId])
+  @@index([planName])
+  @@index([expiresAt])
+  @@map("property_subscriptions")
+}
+
+model PropertySubscriptionHistory {
+  id                         String                        @id @default(uuid())
+  propertyId                 String
+  propertySubscriptionId     String
+  propertySubscriptionPlanId String
+  subscriptionPlanPriceId    String
+  property                   Property                      @relation(fields: [propertyId], references: [id])
+  propertySubscription       PropertySubscription          @relation(fields: [propertySubscriptionId], references: [id])
+  subscriptionPlanPrice      PropertySubscriptionPlanPrice @relation(fields: [subscriptionPlanPriceId], references: [id])
+  propertySubscriptionPlan   PropertySubscriptionPlan?     @relation(fields: [propertySubscriptionPlanId], references: [id])
+  isActive                   Boolean                       @default(false)
+  createdAt                  DateTime                      @default(now())
+  updatedAt                  DateTime                      @updatedAt
+
+  @@unique([propertyId, propertySubscriptionPlanId])
+  @@index([propertyId])
+  @@index([propertySubscriptionId])
+  @@map("property_subscription_histories")
+}
+
+model BrokerFirmSubscriptionPlan {
+  id              String                   @id @default(uuid())
+  stripePriceId   String                   @unique
+  status          SubscriptionPlanStatus   @default(ACTIVE)
+  planName        PlanName
+  name            String
+  slug            String?                  @unique
+  description     String
+  featuresList    String[]
+  trialPeriodDays Int                      @default(0)
+  createdAt       DateTime                 @default(now())
+  price           Float                    @default(0)
+  updatedAt       DateTime                 @updatedAt
+  subscriptions   BrokerFirmSubscription[]
+
+  @@index([status])
+  @@index([planName])
+  @@map("broker_firm_subscription_plans")
+}
+
+model PropertySubscriptionPlanPrice {
+  id                            String                        @id @default(uuid())
+  stripePriceId                 String                        @unique
+  price                         Float                         @default(0)
+  range                         Int                           @default(0)
+  createdAt                     DateTime                      @default(now())
+  updatedAt                     DateTime                      @updatedAt
+  propertySubscriptionPlan      PropertySubscriptionPlan?     @relation(fields: [propertySubscriptionPlanId], references: [id])
+  propertySubscriptionPlanId    String
+  propertySubscriptions         PropertySubscription[]
+  propertySubscriptionHistories PropertySubscriptionHistory[]
+
+  @@map("property_subscription_plan_prices")
+}
+
+model PropertySubscriptionPlan {
+  id                            String                          @id @default(uuid())
+  status                        SubscriptionPlanStatus          @default(ACTIVE)
+  planName                      PlanName
+  name                          String
+  slug                          String?                         @unique
+  description                   String
+  featuresList                  String[]
+  tag                           String?                         @default("")
+  durationInDays                Int
+  createdAt                     DateTime                        @default(now())
+  updatedAt                     DateTime                        @updatedAt
+  subscriptions                 PropertySubscription[]
+  prices                        PropertySubscriptionPlanPrice[]
+  propertySubscriptionHistories PropertySubscriptionHistory[]
+
+  @@map("property_subscription_plans")
+}
+
+model Payment {
+  id                       String                  @id @default(uuid())
+  customerId               String?
+  brokerFirmId             String?
+  amount                   Float
+  type                     PaymentType
+  currency                 String
+  paymentDate              DateTime
+  paymentStatus            PaymentStatus
+  propertySubscritionId    String?
+  brokerFirmSubscriptionId String?
+  subscriptionPlanId       String?
+  createdAt                DateTime                @default(now())
+  updatedAt                DateTime                @updatedAt
+  customer                 Customer?               @relation(fields: [customerId], references: [id])
+  brokerFirm               BrokerFirm?             @relation(fields: [brokerFirmId], references: [id])
+  propertySubscription     PropertySubscription?   @relation(name: "property_subscription", fields: [propertySubscritionId], references: [id])
+  brokerFirmSubscription   BrokerFirmSubscription? @relation(name: "broker_firm_subscription", fields: [brokerFirmSubscriptionId], references: [id])
+  propertyBoostingId       String?
+  propertyBoosting         PropertyBoosting?       @relation(fields: [propertyBoostingId], references: [id], name: "boosting_payment")
+
+  @@index([customerId])
+  @@index([brokerFirmId])
+  @@index([type])
+  @@index([paymentStatus])
+  @@map("payments")
+}
+
+enum PaymentType {
+  BOOSTING
+  BROKER_FIRM
+  PROPERTY
+}
+
+enum NotificationType {
+  SYSTEM
+  MESSAGE
+  ADMIN
+  PAYMENT
+  UPDATE
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  title     String
+  body      String
+  data      String?
+  type      NotificationType @default(SYSTEM)
+  actionUrl String?          @default("")
+  fcmToken  String           @default("")
+  read      Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  user      User             @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([read])
+  @@map("notifications")
+}
+
+model RoomUser {
+  id        String   @id @default(uuid())
+  roomId    String
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  room      Room     @relation(fields: [roomId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, roomId])
+  @@index([roomId])
+  @@index([userId])
+  @@map("room_users")
+}
+
+model Room {
+  id          String   @id @default(uuid())
+  type        RoomType @default(GROUP)
+  name        String?
+  description String?
+  img         String?
+  creatorId   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userId      String?
+
+  lastMessageId String? @unique
+  lastMessage   Chat?   @relation("LastMessageRelation", fields: [lastMessageId], references: [id])
+
+  participants RoomUser[]
+  creator      User       @relation("CreatorRelation", fields: [creatorId], references: [id])
+  chats        Chat[]     @relation("RoomChats")
+
+  @@index([creatorId])
+  @@index([type])
+  @@map("rooms")
+}
+
+model Chat {
+  id          String     @id @default(uuid())
+  senderId    String
+  roomId      String
+  message     String     @default("")
+  brokerBidId String?    @unique
+  brokerBid   BrokerBid? @relation(fields: [brokerBidId], references: [id])
+  images      File[]
+  isRead      Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  lastMessage Room?      @relation("LastMessageRelation")
+  sender      User       @relation("SenderRelation", fields: [senderId], references: [id])
+  room        Room       @relation("RoomChats", fields: [roomId], references: [id])
+  buyerBidId  String?    @unique
+  buyerBid    BuyerBid?  @relation(fields: [buyerBidId], references: [id])
+
+  @@index([roomId])
+  @@index([senderId])
+  @@index([isRead])
+  @@index([createdAt])
+  @@map("chats")
+}
+
+model Log {
+  id        String   @id @default(uuid())
+  success   Boolean  @default(false)
+  message   String   @default("")
+  route     String   @default("")
+  stack     String   @default("") @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("logs")
+}
+
+enum PlanType {
+  SUBSRIPTION_CUSTOMER
+  SUBSCRIPTION_BROKER_FIRM
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  BROKER_FIRM
+  BROKER
+  CUSTOMER
+}
+
+enum status {
+  ACTIVE
+  INACTIVE
+  BLOCKED
+  AVAILABLE
+  UNAVAILABLE
+  ON_RIDE
+}
+
+enum Lang {
+  ENG
+  ARB
+}
+
+enum RoomType {
+  PRIVATE
+  GROUP
+}
+
+enum HousingType {
+  APARTMENT
+  STUDIO
+  PENTHOUSE
+  DUPLEX
+  TRIPLEX
+  CONDOMINIUM
+  VILLA
+  HOUSE
+  COTTAGE
+  HOLIDAY_HOME
+  TOWNHOUSE
+  SEMI_DETACHED_HOUSE
+  CHAIN_HOUSE
+  FARM_HOUSE
+  FOREST_PROPERTY
+  BUNGALOW
+  MOBILE_HOME
+  TINY_HOUSE
+  LOFT
+  PLOT_LAND
+  COMMERCIAL_PROPERTY
+  NEW_PRODUCTION
+}
+
+enum FileType {
+  DOC
+  IMAGE
+  VIDEO
+}
+
+enum PropertyStatus {
+  DRAFT // created but not live yet
+  UPCOMING // announced, not yet for sale
+  FOR_SALE // actively listed
+  UNDER_OFFER // offer made or reserved
+  SOLD // transaction completed
+  OFF_MARKET // withdrawn, inactive
+}
+
+enum TemplateType {
+  RENTAL
+  BUY
+  SELL
+  AGGREMENT
+  CERTIFICATE
+}
+
+enum BrokerBidStatus {
+  SUBMITTED
+  REJECTED
+  APPROVED
+  EXPIRED
+}
+
+enum BuyerBidStatus {
+  SUBMITTED
+  REJECTED
+  APPROVED
+  EXPIRED
+}
+
+enum SubscriptionPlanStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum SubscriptionStatus {
+  PENDING
+  ACTIVE
+  EXPIRED
+  CANCELED
+  PAST_DUE
+  UNPAID
+  TRIALING
+}
+
+enum PaymentMethod {
+  STRIPE
+  PAYPAL
+}
+
+enum PaymentStatus {
+  REQUIRES_PAYMENT_METHOD
+  REQUIRES_CONFIRMATION
+  REQUIRES_ACTION
+  PROCESSING
+  REQUIRES_CAPTURE
+  CANCELED
+  SUCCEEDED
+  REFUNDED
+  PARTIALLY_REFUNDED
+  FAILED
+}
+
+enum Currency {
+  USD
+  EUR
+  GBP
+  AUD
+  CAD
+  JPY
+}
+
+enum PlanName {
+  BASIC
+  POPULAR
+  PREMIUM
+  MAX
+}
+
+enum AdvertiseStatus {
+  ACTIVE
+  INACTIVE
+  WAITING
+}
+
+enum TaskStatus {
+  ASSIGNED
+  PROGRESS
+  UPCOMING
+  EXPIRED
+  COMPLETED
+}
+
+enum BoostingStatus {
+  PENDING
+  ACTIVE
+  EXPIRED
+  CANCELED
+  PAST_DUE
+  UNPAID
+  TRIALING
+}
